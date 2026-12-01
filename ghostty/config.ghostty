@@ -1,0 +1,19 @@
+# font-family = "mononoki-Regular"
+font-family = "Cascadia Mono"
+font-size = 18
+theme = Modus Vivendi
+font-feature = -liga, -calt, -dlig
+grapheme-width-method = legacy
+freetype-load-flags = hinting,force-autohint,autohint
+cursor-style = block
+cursor-style-blink = true
+keybind = shift+enter=text:\x1b\r
+command = /usr/bin/zsh
+term = xterm-256color
+async-backend = epoll
+
+# Desktop notification when a command that ran 30s+ finishes in a tab you're
+# not looking at (needs shell integration, which is on). No bell.
+notify-on-command-finish = unfocused
+notify-on-command-finish-action = no-bell,notify
+notify-on-command-finish-after = 30s
