@@ -1,0 +1,2 @@
+-- chickadee (Tiger Lake, Iris Xe): no performance cuts; the decorations in hyprland.lua stay as they are.
+-- hyprland.lua loads this last (require("perf")); the E5440 has its own in hypr-e5440.
