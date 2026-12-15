@@ -1,0 +1,24 @@
+# chickadee (Fedora 45): Fedora's Qt 6 and quickshell-git; Caelestia's QML plugin is in /lib/qt6/qml.
+[Unit]
+Description=Caelestia Shell (Quickshell)
+PartOf=graphical-session.target
+After=graphical-session.target
+StartLimitIntervalSec=60
+StartLimitBurst=8
+
+[Service]
+ExecStartPre=/bin/sh -c 'for i in $$(seq 50); do [ -S "$$XDG_RUNTIME_DIR/$$WAYLAND_DISPLAY" ] && exit 0; sleep 0.1; done'
+Type=simple
+Environment=QML_IMPORT_PATH=/lib/qt6/qml:/usr/local/lib/qt6/qml:/usr/lib64/qt6/qml
+Environment=QT_QPA_PLATFORM=wayland
+Environment=XDG_CURRENT_DESKTOP=Hyprland
+Environment=XDG_SESSION_DESKTOP=Hyprland
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin
+ExecStart=/usr/bin/qs -c caelestia -n
+Restart=always
+RestartSec=3
+TimeoutStopSec=5
+TimeoutStartSec=30
+
+[Install]
+WantedBy=graphical-session.target
