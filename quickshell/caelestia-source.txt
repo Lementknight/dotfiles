@@ -1,0 +1,2 @@
+url=https://github.com/caelestia-dots/shell.git
+commit=454f46da16ae75cc57f34adf48dea74db0fa5175
